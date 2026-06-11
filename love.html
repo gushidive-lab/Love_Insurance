@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>❤️ Love Meter ❤️</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+    width:350px;
+    text-align:center;
+}
+
+h1{
+    color:#ff3366;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    margin:10px 0;
+    border:2px solid #ff3366;
+    border-radius:8px;
+    outline:none;
+}
+
+button{
+    background:#ff3366;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#e6004c;
+}
+
+#result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    color:#ff3366;
+}
+
+.heart{
+    font-size:40px;
+    animation:beat 1s infinite;
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="heart">❤️</div>
+    <h1>Love Meter</h1>
+
+    <input type="text" id="name1" placeholder="Enter Your Name">
+
+    <input type="text" id="name2" placeholder="Enter Partner Name">
+
+    <button onclick="calculateLove()">Check Love</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateLove() {
+    let name1 = document.getElementById("name1").value.trim();
+    let name2 = document.getElementById("name2").value.trim();
+
+    if(name1 === "" || name2 === ""){
+        document.getElementById("result").innerHTML =
+        "⚠️ Please enter both names!";
+        return;
+    }
+
+    // Simple backend logic inside JS
+    let loveScore = Math.floor(Math.random() * 101);
+
+    let message = "";
+
+    if(loveScore >= 90){
+        message = "💖 Perfect Match!";
+    } else if(loveScore >= 70){
+        message = "😍 Great Couple!";
+    } else if(loveScore >= 50){
+        message = "😊 Good Compatibility!";
+    } else if(loveScore >= 30){
+        message = "🙂 Needs More Understanding!";
+    } else {
+        message = "😅 Friendship is Better!";
+    }
+
+    document.getElementById("result").innerHTML =
+    `${name1} ❤️ ${name2}<br>
+     Love Score: ${loveScore}%<br>
+     ${message}`;
+}
+</script>?
+
+</body>
+</html>
